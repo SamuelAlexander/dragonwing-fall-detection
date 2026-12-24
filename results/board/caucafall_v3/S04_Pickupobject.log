@@ -1,0 +1,217 @@
+0:00:00.240217032 12001 0xffff5c0012d0 WARN                    v4l2 gstv4l2object.c:3560:gst_v4l2_object_reset_compose_region:<v4l2h264dec0:sink> Failed to get default compose rectangle with VIDIOC_G_SELECTION: Invalid argument
+0:00:00.247720488 12001 0xffff5c001680 WARN                    v4l2 gstv4l2object.c:2472:gst_v4l2_object_get_streamparm:<v4l2h264dec0:src> VIDIOC_G_PARM failed
+0:00:00.253322949 12001 0xffff5c001680 WARN          v4l2bufferpool gstv4l2bufferpool.c:1386:gst_v4l2_buffer_pool_dqbuf:<v4l2h264dec0:pool0:src> Driver should never set v4l2_buffer.field to ANY
+0:00:00.254728109 12001 0xffff5c001680 WARN            videodecoder gstvideodecoder.c:3142:gst_video_decoder_prepare_finish_frame:<v4l2h264dec0> decreasing timestamp (0:00:00.200000000 < 0:00:00.650000000)
+os_same_file_description couldn't determine if two DRM fds reference the same file description. (Operation not permitted)
+Let's just assume that file descriptors for the same file probablyshare the file description instead. This may cause problems whenthat isn't the case.
+0:00:00.350600942 12001     0x302ad4e0 WARN                    v4l2 gstv4l2object.c:2870:gst_v4l2_object_probe_caps_for_format_and_size:<v4l2h264enc0:sink> no range added, leaving default
+0:00:00.350726046 12001     0x302ad4e0 WARN                    v4l2 gstv4l2object.c:2870:gst_v4l2_object_probe_caps_for_format_and_size:<v4l2h264enc0:sink> no range added, leaving default
+0:00:00.350772974 12001     0x302ad4e0 WARN                    v4l2 gstv4l2object.c:2870:gst_v4l2_object_probe_caps_for_format_and_size:<v4l2h264enc0:sink> no range added, leaving default
+0:00:00.350871463 12001     0x302ad4e0 WARN                    v4l2 gstv4l2object.c:5409:gst_v4l2_object_probe_caps:<v4l2h264enc0:src> Failed to probe pixel aspect ratio with VIDIOC_CROPCAP: Invalid argument
+INFO: Initialized TensorFlow Lite runtime.
+VERBOSE: Replacing 518 out of 518 node(s) with delegate (TfLiteQnnDelegate) node, yielding 1 partitions for the whole graph.
+VERBOSE: Replacing 458 out of 459 node(s) with delegate (TfLiteQnnDelegate) node, yielding 3 partitions for the whole graph.
+0:00:00.620023826 12001 0xffff5c005020 WARN                    v4l2 gstv4l2object.c:3560:gst_v4l2_object_reset_compose_region:<v4l2h264dec1:sink> Failed to get default compose rectangle with VIDIOC_G_SELECTION: Invalid argument
+0:00:00.627350614 12001 0xffff5c005880 WARN                    v4l2 gstv4l2object.c:2472:gst_v4l2_object_get_streamparm:<v4l2h264dec1:src> VIDIOC_G_PARM failed
+0:00:00.628163272 12001 0xffff5c005880 WARN                    v4l2 gstv4l2object.c:3570:gst_v4l2_object_reset_compose_region:<v4l2h264dec1:src> Failed to set default compose rectangle with VIDIOC_S_SELECTION: Invalid argument
+0:00:00.629008795 12001 0xffff5c004bf0 WARN         qtimlvconverter mlvconverter.c:1739:gst_ml_video_converter_translate_video_caps:<mlvideoconverter0> Unsupported format: NV12, falling back to RGB!
+0:00:00.629793328 12001 0xffff5c002a70 WARN         qtimlvconverter mlvconverter.c:1739:gst_ml_video_converter_translate_video_caps:<mlvideoconverter1> Unsupported format: NV12, falling back to RGB!
+0:00:00.719869637 12001 0xffff5c001a30 WARN              video-info video-info.c:240:validate_chroma_site: chroma-site only makes sense for YUV formats, ENCODED is none
+0:00:00.719951981 12001 0xffff5c001a30 WARN              video-info video-info.c:549:gst_video_info_from_caps: invalid chroma-site, using default
+0:00:00.719993127 12001 0xffff5c001a30 WARN                    v4l2 gstv4l2object.c:3560:gst_v4l2_object_reset_compose_region:<v4l2h264enc0:src> Failed to get default compose rectangle with VIDIOC_G_SELECTION: Invalid argument
+0:00:00.720057867 12001 0xffff5c001a30 WARN              video-info video-info.c:240:validate_chroma_site: chroma-site only makes sense for YUV formats, ENCODED is none
+0:00:00.720066773 12001 0xffff5c001a30 WARN              video-info video-info.c:549:gst_video_info_from_caps: invalid chroma-site, using default
+0:00:00.720093857 12001 0xffff5c001a30 WARN              video-info video-info.c:240:validate_chroma_site: chroma-site only makes sense for YUV formats, ENCODED is none
+0:00:00.720128961 12001 0xffff5c001a30 WARN              video-info video-info.c:549:gst_video_info_from_caps: invalid chroma-site, using default
+0:00:00.720146721 12001 0xffff5c001a30 WARN              video-info video-info.c:240:validate_chroma_site: chroma-site only makes sense for YUV formats, ENCODED is none
+0:00:00.720153180 12001 0xffff5c001a30 WARN              video-info video-info.c:549:gst_video_info_from_caps: invalid chroma-site, using default
+0:00:00.722639436 12001 0xffff5c005880 WARN                    v4l2 gstv4l2object.c:5022:gst_v4l2_object_set_compose:<v4l2h264dec1:src> Failed to set compose rectangle with VIDIOC_S_SELECTION: Invalid argument
+0:00:00.731237842 12001 0xffff5c005880 WARN          v4l2bufferpool gstv4l2bufferpool.c:1386:gst_v4l2_buffer_pool_dqbuf:<v4l2h264dec1:pool0:src> Driver should never set v4l2_buffer.field to ANY
+0:00:00.760705881 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005140 not writable, skipping!
+0:00:00.763069532 12001 0xffff5c001a30 WARN          v4l2bufferpool gstv4l2bufferpool.c:882:gst_v4l2_buffer_pool_start:<v4l2h264enc0:pool0:src> Uncertain or not enough buffers, enabling copy threshold
+0:00:00.766995948 12001 0xffff5c005cb0 WARN          v4l2bufferpool gstv4l2bufferpool.c:1386:gst_v4l2_buffer_pool_dqbuf:<v4l2h264enc0:pool0:src> Driver should never set v4l2_buffer.field to ANY
+0:00:00.771303354 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005b40 not writable, skipping!
+0:00:00.784530261 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0001130 not writable, skipping!
+0:00:00.796404924 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee00077e0 not writable, skipping!
+0:00:00.810485948 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0002c80 not writable, skipping!
+0:00:00.823276707 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0006a80 not writable, skipping!
+0:00:00.837620908 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b830 not writable, skipping!
+0:00:00.852803497 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b310 not writable, skipping!
+0:00:00.865905663 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000bde0 not writable, skipping!
+0:00:00.880129135 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c940 not writable, skipping!
+0:00:00.893964012 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c390 not writable, skipping!
+0:00:00.908500869 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000cef0 not writable, skipping!
+0:00:00.924787419 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005140 not writable, skipping!
+0:00:00.938319118 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000d4a0 not writable, skipping!
+0:00:00.950186542 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005b40 not writable, skipping!
+0:00:00.965865642 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee00077e0 not writable, skipping!
+0:00:00.981584117 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0002c80 not writable, skipping!
+0:00:00.997166237 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0001130 not writable, skipping!
+0:00:01.009600434 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b830 not writable, skipping!
+0:00:01.025172502 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0006a80 not writable, skipping!
+0:00:01.042763586 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b310 not writable, skipping!
+0:00:01.055114501 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c940 not writable, skipping!
+0:00:01.070893288 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000bde0 not writable, skipping!
+0:00:01.084815926 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c390 not writable, skipping!
+0:00:01.101076486 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005140 not writable, skipping!
+0:00:01.114175475 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000d4a0 not writable, skipping!
+0:00:01.130452545 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000cef0 not writable, skipping!
+0:00:01.145075393 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee00077e0 not writable, skipping!
+0:00:01.159307041 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005b40 not writable, skipping!
+0:00:01.172553740 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0002c80 not writable, skipping!
+0:00:01.187344192 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0006a80 not writable, skipping!
+0:00:01.201284954 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b830 not writable, skipping!
+0:00:01.216524001 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b310 not writable, skipping!
+0:00:01.231501589 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0001130 not writable, skipping!
+0:00:01.246252405 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c390 not writable, skipping!
+0:00:01.261367129 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000bde0 not writable, skipping!
+0:00:01.275356329 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005140 not writable, skipping!
+0:00:01.290597615 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c940 not writable, skipping!
+0:00:01.305657651 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000d4a0 not writable, skipping!
+0:00:01.320052477 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee00077e0 not writable, skipping!
+0:00:01.331475682 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000cef0 not writable, skipping!
+0:00:01.346474415 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005b40 not writable, skipping!
+0:00:01.359285019 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0006a80 not writable, skipping!
+0:00:01.374889119 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0002c80 not writable, skipping!
+0:00:01.390339260 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b830 not writable, skipping!
+0:00:01.408511178 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c390 not writable, skipping!
+0:00:01.422173659 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0001130 not writable, skipping!
+0:00:01.435809004 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000bde0 not writable, skipping!
+0:00:01.449149869 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b310 not writable, skipping!
+0:00:01.462851047 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c940 not writable, skipping!
+0:00:01.480465100 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000d4a0 not writable, skipping!
+0:00:01.493308620 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005140 not writable, skipping!
+0:00:01.510007098 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000cef0 not writable, skipping!
+0:00:01.526209897 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee00077e0 not writable, skipping!
+0:00:01.540468160 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005b40 not writable, skipping!
+0:00:01.555074393 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0002c80 not writable, skipping!
+0:00:01.569593698 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0006a80 not writable, skipping!
+0:00:01.585555715 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b830 not writable, skipping!
+0:00:01.600354553 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0001130 not writable, skipping!
+0:00:01.618525013 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000bde0 not writable, skipping!
+0:00:01.630158843 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c390 not writable, skipping!
+0:00:01.645550182 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c940 not writable, skipping!
+0:00:01.659290787 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b310 not writable, skipping!
+0:00:01.674268584 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000d4a0 not writable, skipping!
+0:00:01.689552630 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000cef0 not writable, skipping!
+0:00:01.703740321 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005140 not writable, skipping!
+0:00:01.716255194 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee00077e0 not writable, skipping!
+0:00:01.732208409 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0002c80 not writable, skipping!
+0:00:01.746470579 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005b40 not writable, skipping!
+0:00:01.759889205 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b830 not writable, skipping!
+0:00:01.778720760 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0001130 not writable, skipping!
+0:00:01.791244227 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0006a80 not writable, skipping!
+0:00:01.805346970 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c390 not writable, skipping!
+0:00:01.823816597 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000bde0 not writable, skipping!
+0:00:01.839011581 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b310 not writable, skipping!
+0:00:01.852101404 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c940 not writable, skipping!
+0:00:01.869292643 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000cef0 not writable, skipping!
+0:00:01.885701120 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000d4a0 not writable, skipping!
+0:00:01.900342405 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005140 not writable, skipping!
+0:00:01.914066240 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0002c80 not writable, skipping!
+0:00:01.932537950 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005b40 not writable, skipping!
+0:00:01.947872518 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee00077e0 not writable, skipping!
+0:00:01.962544116 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0001130 not writable, skipping!
+0:00:01.978328268 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0006a80 not writable, skipping!
+0:00:01.991357830 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b830 not writable, skipping!
+0:00:02.005870990 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000bde0 not writable, skipping!
+0:00:02.021434673 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c390 not writable, skipping!
+0:00:02.037849243 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000cef0 not writable, skipping!
+0:00:02.055750692 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c940 not writable, skipping!
+0:00:02.070208122 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000d4a0 not writable, skipping!
+0:00:02.086687693 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b310 not writable, skipping!
+0:00:02.102960648 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005b40 not writable, skipping!
+0:00:02.117407558 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0002c80 not writable, skipping!
+0:00:02.133543378 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee00077e0 not writable, skipping!
+0:00:02.147154816 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005140 not writable, skipping!
+0:00:02.165115432 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0006a80 not writable, skipping!
+0:00:02.177976296 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b830 not writable, skipping!
+0:00:02.192735654 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0001130 not writable, skipping!
+0:00:02.207605846 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000cef0 not writable, skipping!
+0:00:02.222254631 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c390 not writable, skipping!
+0:00:02.237299563 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c940 not writable, skipping!
+0:00:02.251160950 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000bde0 not writable, skipping!
+0:00:02.267355051 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b310 not writable, skipping!
+0:00:02.280113519 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005b40 not writable, skipping!
+0:00:02.295004804 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000d4a0 not writable, skipping!
+0:00:02.309537756 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee00077e0 not writable, skipping!
+0:00:02.324891490 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0002c80 not writable, skipping!
+0:00:02.340099079 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005140 not writable, skipping!
+0:00:02.356703285 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b830 not writable, skipping!
+0:00:02.371161392 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0006a80 not writable, skipping!
+0:00:02.385253301 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0001130 not writable, skipping!
+0:00:02.401671153 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c390 not writable, skipping!
+0:00:02.415817645 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000cef0 not writable, skipping!
+0:00:02.432352163 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c940 not writable, skipping!
+0:00:02.444058858 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b310 not writable, skipping!
+0:00:02.459726656 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000bde0 not writable, skipping!
+0:00:02.474455649 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee00077e0 not writable, skipping!
+0:00:02.486208698 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000d4a0 not writable, skipping!
+0:00:02.499738835 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0002c80 not writable, skipping!
+0:00:02.519955133 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005b40 not writable, skipping!
+0:00:02.535753400 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b830 not writable, skipping!
+0:00:02.561059918 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005140 not writable, skipping!
+0:00:02.576072558 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0006a80 not writable, skipping!
+0:00:02.597880267 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0001130 not writable, skipping!
+0:00:02.612767281 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000cef0 not writable, skipping!
+0:00:02.634262593 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c390 not writable, skipping!
+0:00:02.656404469 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c940 not writable, skipping!
+0:00:02.670063824 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000bde0 not writable, skipping!
+0:00:02.691514032 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b310 not writable, skipping!
+0:00:02.713315073 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee00077e0 not writable, skipping!
+0:00:02.728000629 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0002c80 not writable, skipping!
+0:00:02.741983683 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000d4a0 not writable, skipping!
+0:00:02.762848525 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005b40 not writable, skipping!
+0:00:02.778564916 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005140 not writable, skipping!
+0:00:02.792979274 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b830 not writable, skipping!
+0:00:02.814341877 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0006a80 not writable, skipping!
+0:00:02.827937222 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000cef0 not writable, skipping!
+0:00:02.841503869 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0001130 not writable, skipping!
+0:00:02.865254707 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c390 not writable, skipping!
+0:00:02.879100208 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000bde0 not writable, skipping!
+0:00:02.901285574 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c940 not writable, skipping!
+0:00:02.916412953 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b310 not writable, skipping!
+0:00:02.930117778 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0002c80 not writable, skipping!
+0:00:02.951579027 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee00077e0 not writable, skipping!
+0:00:02.967532450 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000d4a0 not writable, skipping!
+0:00:02.980891076 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005140 not writable, skipping!
+0:00:03.003710766 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005b40 not writable, skipping!
+0:00:03.018351634 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0006a80 not writable, skipping!
+0:00:03.034035786 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000cef0 not writable, skipping!
+0:00:03.056349797 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b830 not writable, skipping!
+0:00:03.071456292 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0001130 not writable, skipping!
+0:00:03.084956116 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000bde0 not writable, skipping!
+0:00:03.104343245 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c390 not writable, skipping!
+0:00:03.120200835 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c940 not writable, skipping!
+0:00:03.134144879 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0002c80 not writable, skipping!
+0:00:03.160392337 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b310 not writable, skipping!
+0:00:03.174575392 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee00077e0 not writable, skipping!
+0:00:03.186341826 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005140 not writable, skipping!
+0:00:03.213958298 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000d4a0 not writable, skipping!
+0:00:03.227695414 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005b40 not writable, skipping!
+0:00:03.242425241 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000cef0 not writable, skipping!
+0:00:03.267030612 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0006a80 not writable, skipping!
+0:00:03.286758315 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b830 not writable, skipping!
+0:00:03.299668763 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000bde0 not writable, skipping!
+0:00:03.321403866 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0001130 not writable, skipping!
+0:00:03.341025424 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c390 not writable, skipping!
+0:00:03.354092799 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b310 not writable, skipping!
+0:00:03.373097063 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0002c80 not writable, skipping!
+0:00:03.388362984 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee00077e0 not writable, skipping!
+0:00:03.410319130 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c940 not writable, skipping!
+0:00:03.434608668 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005b40 not writable, skipping!
+0:00:03.449285942 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000d4a0 not writable, skipping!
+0:00:03.461369252 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000cef0 not writable, skipping!
+0:00:03.488750255 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0005140 not writable, skipping!
+0:00:03.503035185 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000bde0 not writable, skipping!
+0:00:03.521789761 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000b830 not writable, skipping!
+0:00:03.535682242 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0001130 not writable, skipping!
+0:00:03.551239518 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee0006a80 not writable, skipping!
+0:00:03.567565026 12001 0xffff5c001680 WARN             qtivoverlay overlay.c:2214:gst_overlay_transform_ip:<voverlay0> Buffer 0xfffee000c390 not writable, skipping!
+frames 179, people 182, poses 182, crops 524, 58.2 FPS end to end (3.1 s wall)
+os_same_file_description couldn't determine if two DRM fds reference the same file description. (Operation not permitted)
+Let's just assume that file descriptors for the same file probablyshare the file description instead. This may cause problems whenthat isn't the case.
+/local/mnt/workspace/mlg_user_admin/QAIRT/SRC/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+Wed Dec 09 2026 09:20:18.733087: WARNING: Non-GPU dev. Using default alignment of 128
+Wed Dec 09 2026 09:20:18.765553: Initilized EGL display version: 1.5
+/local/mnt/workspace/mlg_user_admin/QAIRT/SRC/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:42:dummy call to rpcmem_deinit, rpcmem APIs will be used from libxdsprpc

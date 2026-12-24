@@ -1,0 +1,19 @@
+# IQ-9075, qimsdk-python image 92fe270aeda4, governor performance, Pexels 4052924 (1920x1080, 697 frames),
+# fall_app.py without --output. "zone": --bed with README Step 5's outline. "view": --view.
+# Copied from the terminal. Hottest thermal zone before the first run of each block: 47.6 C, 51.2 C.
+== before: the zone shaded again on every frame (the code of 2026-12-15)
+zone+view 1: frames 697, people 816, poses 811, crops 3166, 29.3 FPS end to end (23.8 s wall)
+zone, no view 1: frames 697, people 816, poses 811, crops 3166, 52.4 FPS end to end (13.3 s wall)
+view, no zone 1: frames 697, people 816, poses 811, crops 3166, 52.5 FPS end to end (13.3 s wall)
+zone+view 2: frames 697, people 816, poses 811, crops 3166, 28.8 FPS end to end (24.2 s wall)
+zone, no view 2: frames 697, people 816, poses 811, crops 3166, 52.3 FPS end to end (13.3 s wall)
+view, no zone 2: frames 697, people 816, poses 811, crops 3166, 52.4 FPS end to end (13.3 s wall)
+== after: each zone color shaded once (View.ground)
+zone+view 1: frames 697, people 816, poses 811, crops 3166, 52.9 FPS end to end (13.2 s wall)
+zone, no view 1: frames 697, people 816, poses 811, crops 3166, 53.2 FPS end to end (13.1 s wall)
+view, no zone 1: frames 697, people 816, poses 811, crops 3166, 52.2 FPS end to end (13.3 s wall)
+zone+view 2: frames 697, people 816, poses 811, crops 3166, 52.3 FPS end to end (13.3 s wall)
+zone, no view 2: frames 697, people 816, poses 811, crops 3166, 52.9 FPS end to end (13.2 s wall)
+view, no zone 2: frames 697, people 816, poses 811, crops 3166, 52.8 FPS end to end (13.2 s wall)
+== the drawing alone, 697 frames at 960x540 replayed from results/board/stock/4052924.csv
+frames 697 different 0 (old and new view compared pixel by pixel), ms per frame: new 2.67, old 25.81

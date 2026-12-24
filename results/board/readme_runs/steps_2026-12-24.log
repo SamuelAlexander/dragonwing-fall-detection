@@ -1,0 +1,14 @@
+== 2026-12-24T03:18:38+00:00 final code (cached zone), image 92fe270aeda4, governor schedutil
+== Step 3
+EVENT {"event": "fall", "track": 1, "t": 6.6, "trigger": "tilt", "since_drop_s": 2.65}
+frames 202, people 201, poses 201, crops 989, 45.7 FPS end to end (4.4 s wall)
+== Step 4 (mqtt_test.sh)
+tracks messages: 202
+event messages:  1
+fall/room-1/events {"event": "fall", "track": 1, "t": 6.6, "trigger": "tilt", "since_drop_s": 2.65}
+== Step 5
+EVENT {"event": "bed-edge", "track": 2, "t": 4.96}
+EVENT {"event": "bed-exit", "track": 9, "t": 26.2, "warned": true}
+frames 697, people 816, poses 811, crops 3166, 49.2 FPS end to end (14.2 s wall)
+== Step 6
+{"ok": 45, "ok + extra": 0, "pending at clip end": 2, "missed": 1, "false alert": 2, "alerted without zone": 0, "no alert": 0, "no pose file": 0}

@@ -1,0 +1,19 @@
+{
+ "totals": {
+  "ok": 3,
+  "ok + extra": 0,
+  "pending at clip end": 0,
+  "missed": 0,
+  "false alert": 7,
+  "alerted without zone": 6,
+  "no alert": 5,
+  "no pose file": 0
+ },
+ "summary": [
+  "none: 7 of 10 false alert",
+  "none: 3 of 10 ok",
+  "fall-on-bed: 5 of 11 no alert",
+  "fall-on-bed: 6 of 11 alerted without zone"
+ ],
+ "command": "scripts/eval_clips.py test-data/gmdcsa/labels_bed.csv results/board/gmdcsa --out results/board/gmdcsa/eval_bed_no_zone"
+}

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# ./verify: the project's pass/fail check, run before every handover.
+# Grows with the project: rules unit tests now; recorded board runs replayed through the
+# rules (they must reproduce results/*/eval.json) and the README lint once they exist.
+set -euo pipefail
+cd "$(dirname "$0")"
+PY=python3
+[ -x .venv/bin/python ] && PY=.venv/bin/python
+$PY scripts/tests/test_rules.py
+$PY scripts/tests/test_imsdk_pose.py
+if [ -f README.md ] && command -v check-prose > /dev/null; then check-prose README.md; fi
+# Brand v4 (2026-12-15): the mark on every published image and the v4 rules, strict
+CB="$HOME/Projects/studio/bin/check-brand"
+if [ -x "$CB" ]; then "$CB" --strict images media; fi

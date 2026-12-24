@@ -1,0 +1,10 @@
+date,host,label,model,backend,perf_mode,threads,runs,mean_ms,p50_ms,p90_ms,first_ms,governor
+2026-12-09T09:31:03+00:00,ubuntu,rtmdet htp default,person_detector.tflite,htp,default,,50,12.20,12.10,13.12,4057,performance
+2026-12-09T09:31:07+00:00,ubuntu,rtmdet htp perf mode 1,person_detector.tflite,htp,1,,50,7.93,7.93,7.99,3796,performance
+2026-12-09T09:31:12+00:00,ubuntu,rtmdet cpu 8 threads,person_detector.tflite,cpu,,8,50,87.68,87.08,89.44,211,performance
+2026-12-09T09:31:14+00:00,ubuntu,yolox htp default,yolox_quantized.tflite,htp,default,,50,5.15,5.03,5.64,1139,performance
+2026-12-09T09:31:15+00:00,ubuntu,yolox htp perf mode 1,yolox_quantized.tflite,htp,1,,50,3.23,3.23,3.26,1140,performance
+2026-12-09T09:31:18+00:00,ubuntu,yolox cpu 8 threads,yolox_quantized.tflite,cpu,,8,50,34.92,34.66,35.69,113,performance
+2026-12-09T09:31:20+00:00,ubuntu,hrnet htp default,hrnet_pose_quantized.tflite,htp,default,,50,2.08,2.09,2.10,2069,performance
+2026-12-09T09:31:22+00:00,ubuntu,hrnet htp perf mode 1,hrnet_pose_quantized.tflite,htp,1,,50,1.34,1.34,1.35,2063,performance
+2026-12-09T09:31:24+00:00,ubuntu,hrnet cpu 8 threads,hrnet_pose_quantized.tflite,cpu,,8,50,21.54,21.42,22.10,131,performance

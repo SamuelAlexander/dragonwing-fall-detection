@@ -1,0 +1,87 @@
+id	claim	kind	source	match	how
+held_ok	22 of 25	measured	results/board/caucafall_v3/eval_heldout.json	fall: 22 of 25 ok	eval_clips.py labels_eval.csv on board keypoints
+fps_head	50 FPS	measured	results/bench/pipeline_1080p.log	50.4 FPS end to end	fall_app.py on video.mp4, 1080p (pipeline_1080p.log)
+time	2 hours	estimate	-	-	walk-through estimate, most of it downloads
+kps	17 keypoints	config	scripts/keypoints.py	[17, 3]	HRNet's COCO keypoints
+drop_win	1.5 seconds	config	scripts/rules.py	drop_window_s: float = 1.5	FallParams
+hold	2.5 seconds	config	scripts/rules.py	down_hold_s: float = 2.5	FallParams, tuned on CAUCAFall 1-5
+coco	80 classes	external	https://cocodataset.org/	80 object categories	COCO's category count
+crops	4.6 crops	derived	-	-	crops 14116 / frames 3056 = 4.62 (results/bench/pipeline_1080p.log)
+floor_q	51%	config	configs/README.md	51.0	Qualcomm's sample hrnet_settings.json
+floor	10%	config	configs/hrnet_settings.json	"confidence": 10.0	our floor
+drop	0.35	config	scripts/rules.py	drop: float = 0.35	FallParams
+tilt	55 degrees	config	scripts/rules.py	down_angle: float = 55.0	FallParams
+exit3	3 seconds	derived	-	-	tilt window: drop_window_s + was_up_s = 1.5 + 1.5 (scripts/rules.py); bed exit_hold_s is also 3.0
+up	30 degrees	config	scripts/rules.py	up_angle: float = 30.0	FallParams
+downh	0.55	config	scripts/rules.py	down_height: float = 0.55	FallParams
+uphold	2 seconds	config	scripts/rules.py	up_hold_s: float = 2.0	FallParams
+cross4	4 seconds	measured	results/explainers/trace.log	passes 0.35 at t=4.15 s	S06 chart, rounded
+cross42	4.2 seconds	measured	results/explainers/trace.log	passes 0.35 at t=4.15 s	S06 chart
+inbed	5 seconds	config	scripts/rules.py	in_hold_s: float = 5.0	BedParams
+edge1	1 second	config	scripts/rules.py	edge_hold_s: float = 1.0	BedParams
+missing	15 seconds	config	scripts/rules.py	missing_s: float = 15.0	BedParams
+lines	540 lines	config	scripts/fall_app.py	540 / h	privacy view height cap
+fps_view	50.4 FPS	measured	results/bench/pipeline_1080p_view_2026-12-16.log	50.4 FPS end to end	pipeline_1080p_view_2026-12-16.log, the brand v4 view drawing, 2026-12-16
+fps_noview	50.8 FPS	measured	results/bench/pipeline_1080p_noview_2026-12-16.log	50.8 FPS end to end	pipeline_1080p_noview_2026-12-16.log, 2026-12-16
+view_cost	0.4 FPS	derived	-	-	50.8 - 50.4 FPS (pipeline_1080p_noview_2026-12-16.log, pipeline_1080p_view_2026-12-16.log; 2026-12-16)
+disk	6 GB	estimate	-	-	container image plus samples, board df before and after
+free	9 GB	estimate	-	-	the 8.3 GB zip plus room to unzip one clip
+zip	8.3 GB	external	https://data.mendeley.com/datasets/7w7fccy7ky/5	8.3 GB	Mendeley page; the downloaded zip, 2026-12-09
+image	4 GB	estimate	-	-	docker images on the board, qimsdk-python:latest
+rtmzip	48 MB	estimate	-	-	AI Hub HRNetPose release zip, get_models.sh download
+t665	6.65 s	measured	results/explainers/trace.log	event fall at t=6.65 s	S06 fall forward, held-out board keypoints
+sample_len	102-second	derived	-	-	3,056 frames at 30 FPS = 101.9 s
+frames3056	3,056 frames	measured	results/bench/pipeline_1080p.log	frames 3056	video.mp4
+msgs	3,056 track messages	measured	results/board/readme_runs/mqtt_long.log	tracks messages: 3056	mosquitto_sub log
+stand23	23 seconds	config	test-data/stock/labels.csv	bed-exit,23.0	hand label: the time he stands
+exit33	3.2 seconds	measured	results/board/stock/eval.csv	4052924,bed-exit,ok,3.2	stock 4052924
+held50	50 held-out CAUCAFall clips	derived	-	-	25 falls + 25 activities, rows of test-data/caucafall/labels_eval.csv
+rtm_npu	12.2 ms	measured	results/bench/bench_log.csv	htp,default,,50,12.20	bench.py, HTP default
+hr_npu	2.1 ms	measured	results/bench/bench_log.csv	htp,default,,50,2.08	bench.py, HTP default
+thr8	8 threads	config	scripts/pose_ref.py	threads=8	LiteRT CPU threads
+rtm_cpu	87.7 ms	measured	results/bench/bench_log.csv	cpu,,8,50,87.68	bench.py, CPU 8 threads
+hr_cpu	21.5 ms	measured	results/bench/bench_log.csv	cpu,,8,50,21.54	bench.py, CPU 8 threads
+f300	300 frames	measured	results/bench/pipeline_cpu_1080p.log	300 frames in 28.7 s	pose_ref.py
+cpu_fps	10.5 FPS	measured	results/bench/pipeline_cpu_1080p.log	10.5 FPS	pose_ref.py
+rtm_perf	7.9 ms	measured	results/bench/bench_log.csv	htp,1,,50,7.93	htp_performance_mode=1
+hr_perf	1.3 ms	measured	results/bench/bench_log.csv	htp,1,,50,1.34	htp_performance_mode=1
+cam30	30 FPS	measured	results/bench/pipeline_cpu_1080p.log	30.00 FPS	the sample video's frame rate
+sum46	46 FPS	derived	-	-	1000 / (12.2 + 4.6 x 2.1) = 45.7
+cap114	11.4 FPS	derived	-	-	1000 / 87.7 = 11.4
+false2	2 of 25	measured	results/board/caucafall_v3/eval_heldout.json	none: 2 of 25 false alert	held-out false alerts
+miss1	1 of 25	measured	results/board/caucafall_v3/eval_heldout.json	fall: 1 of 25 missed	held-out misses
+lat_lo	1.8 s	measured	results/board/caucafall_v3/eval_heldout.csv	S09_Fallsitting,fall,ok,1.8	held-out alert times
+lat_hi	6.8 s	measured	results/board/caucafall_v3/eval_heldout.csv	S08_Fallright,fall,ok,6.8	held-out alert times
+dev17	17 of 25	measured	results/board/caucafall_v3/eval_dev.json	fall: 17 of 25 ok	development split
+deg88	88 degrees	measured	results/explainers/trace.log	torso tilt 88 degrees	grab, S07
+deg168	168 degrees	measured	results/explainers/trace.log	torso tilt 168 degrees	grab, S09
+deg103	103 degrees	measured	results/explainers/trace.log	torso tilt 103 degrees	grab, S10
+lim06	0.6	config	scripts/rules.py	0.6 * body	_track inheritance radius
+g49	49 of 68	measured	results/board/gmdcsa/eval.json	fall: 49 of 68 ok	GMDCSA-24
+g17	17 of 68	measured	results/board/gmdcsa/eval.json	fall: 17 of 68 pending at clip end	GMDCSA-24
+g2	2 of 68	measured	results/board/gmdcsa/eval.json	fall: 2 of 68 missed	GMDCSA-24
+g_lo	2.1 s	measured	results/board/gmdcsa/eval.csv	S4_Fall_10,fall,ok,2.1	GMDCSA-24
+g_med	3.2 s	derived	-	-	median of latency_s over the 49 ok falls in results/board/gmdcsa/eval.csv
+g_hi	4.1 s	measured	results/board/gmdcsa/eval.csv	S2_Fall_11,fall,ok,4.1	GMDCSA-24
+g3	3 of 71	measured	results/board/gmdcsa/eval.json	none: 3 of 71 false alert	GMDCSA-24
+stock31	31 free stock clips	derived	-	-	rows of test-data/stock/clips.csv
+bed6	6 of those 11	measured	results/board/gmdcsa/eval_bed_no_zone.json	fall-on-bed: 6 of 11 alerted without zone	eval_clips.py labels_bed.csv, no bed zone
+bed7	7 of its 10	measured	results/board/gmdcsa/eval_bed_no_zone.json	none: 7 of 10 false alert	eval_clips.py labels_bed.csv, no bed zone; all 7 are lying-down clips, the 2 getting-up clips are ok (eval_bed_no_zone.csv)
+bed11	11 such clips	measured	results/board/gmdcsa/eval_bed_no_zone.json	fall-on-bed: 6 of 11	labels_bed.csv
+missed1	1 missed	measured	results/board/caucafall_v3/eval_heldout.json	fall: 1 of 25 missed	held-out misses
+det_y_med	0.04	measured	results/mac/gmdcsa/detector_last_frame.log	yolox w8a8: top person score over 17 clips, median 0.04	last frame of each missed fall
+det_yf_med	0.06	measured	results/mac/gmdcsa/detector_last_frame.log	yolox float: top person score over 17 clips, median 0.06	last frame of each missed fall
+det_y_thr	0.4	config	scripts/trace_numbers.py	"yolox w8a8": 0.4	the threshold the YOLOX runs used: pose_ref.py's default then was 0.4
+det_r_med	0.39	measured	results/mac/gmdcsa/detector_last_frame.log	rtmdet w8a8: top person score over 17 clips, median 0.39	last frame of each missed fall
+det_r_thr	0.25	config	scripts/pose_ref.py	default=0.25	RTMDet threshold, --min-conf
+det_n	17 GMDCSA-24 falls	measured	results/mac/gmdcsa/detector_last_frame.log	over 17 clips	falls missed in results/mac/gmdcsa/eval.csv (YOLOX, Mac CPU reference)
+det_16	16 of 17	measured	results/mac/gmdcsa/detector_last_frame.log	below on 16 of 17	YOLOX below 0.4; RTMDet: at or above its 0.25 threshold on 16 of 17
+px_first	2.8 pixels	measured	results/explainers/trace.log	median 2.8 px	first frame, S06 fall forward
+px_clip	4.1 pixels	measured	results/explainers/trace.log	per-frame median 4.1 px	whole clip
+d066	0.66	measured	results/explainers/trace.log	0.66 body heights	S09 track gap
+held_med	2.5 s	derived	-	-	median of latency_s over the 22 ok falls in results/board/caucafall_v3/eval_heldout.csv = 2.5
+pend2	2 of 25	measured	results/board/caucafall_v3/eval_heldout.json	fall: 2 of 25 pending at clip end	held-out falls still down at clip end
+zone_ms	26 ms	measured	results/bench/bed_zone_view_2026-12-24.log	old 25.81	drawing one whole view frame before the zone was cached, board
+zone_old	29 FPS	measured	results/bench/bed_zone_view_2026-12-24.log	29.3 FPS end to end	Step 5 clip, zone and view, before the fix (29.3 and 28.8)
+zone_new	53 FPS	measured	results/bench/bed_zone_view_2026-12-24.log	52.9 FPS end to end	Step 5 clip after the fix: 52.3 and 52.9 with the view, 52.9 and 53.2 without
+tilt_pick	143 degrees	measured	results/explainers/trace.log	peak torso tilt 143 degrees	S06 picking something up

@@ -1,0 +1,20 @@
+{
+ "totals": {
+  "ok": 117,
+  "ok + extra": 0,
+  "pending at clip end": 17,
+  "missed": 2,
+  "false alert": 3,
+  "alerted without zone": 0,
+  "no alert": 0,
+  "no pose file": 0
+ },
+ "summary": [
+  "fall: 17 of 68 pending at clip end",
+  "fall: 49 of 68 ok",
+  "fall: 2 of 68 missed",
+  "none: 68 of 71 ok",
+  "none: 3 of 71 false alert"
+ ],
+ "command": "scripts/eval_clips.py test-data/gmdcsa/labels.csv results/board/gmdcsa --out results/board/gmdcsa/eval"
+}

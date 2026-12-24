@@ -1,0 +1,19 @@
+{
+ "totals": {
+  "ok": 6,
+  "ok + extra": 0,
+  "pending at clip end": 0,
+  "missed": 2,
+  "false alert": 0,
+  "alerted without zone": 0,
+  "no alert": 0,
+  "no pose file": 0
+ },
+ "summary": [
+  "bed-exit: 1 of 2 ok",
+  "bed-exit: 1 of 2 missed",
+  "bed-edge: 1 of 1 missed",
+  "none: 5 of 5 ok"
+ ],
+ "command": "scripts/eval_clips.py test-data/stock/labels.csv results/board/stock --out results/board/stock/eval"
+}

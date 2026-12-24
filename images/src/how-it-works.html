@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- images/how-it-works.png, the README's diagram (brand v4, round 5), from the studio brand's
+     templates/diagram.html: zones as panels, one card per step with its name, what it does and
+     where it runs, fall_app.py as the reader's code with its rules in the state colors, the
+     nurse station's alert as a solid red card, azure flow and a red arrow for the alert. The
+     phone variant is how-it-works-phone.html. Every picture is the app's own replay of
+     CAUCAFall subject 6, fall forward, 0.9 s after its alert (scripts/brand_photos.py), and the
+     alert card (the time since the drop) is written by it from the app's event, never by hand.
+     Render, from the repo root:
+       .venv/bin/python scripts/brand_photos.py diagram
+       ~/Projects/studio/brand/tools/render.py media/brand.json --only ground-low-1600x1200.png
+       ~/Projects/studio/brand/tools/render.py media/brand.json --only ground-low-1080x1350.png
+       node ~/Projects/studio/brand/tools/shoot.mjs images/src/shots.json   (to results/brand_frames/)
+       ~/Projects/studio/brand/tools/render.py media/brand.json --only how-it-works.png
+       ~/Projects/studio/brand/tools/render.py media/brand.json --only how-it-works-phone.png
+     Colors are the brand's tokens (tokens.css); fonts are the repo's copy of Montserrat. -->
+<html lang="en"><head><meta charset="utf-8"><title>How it works</title>
+<style>
+  @font-face { font-family: "Montserrat"; src: url("../../assets/fonts/Montserrat-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Montserrat"; src: url("../../assets/fonts/Montserrat-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Montserrat"; src: url("../../assets/fonts/Montserrat-ExtraBold.ttf"); font-weight: 800; }
+  :root {
+    --bg: #0D1715; --text: #F2F4EE; --text-2: #ACBEB9; --line: #314A45; --haze: #6F908A;
+    --card: #1D332E; --zone: rgba(13, 23, 21, .42); --accent: #EC8A46;
+    --alert: #F0343A; --alert-fill: #B21820; --warn: #FACA34; --ok: #4ED68C; --info: #1E9EFF;
+    --warn-tint: rgba(250, 202, 52, .14); --ok-tint: rgba(78, 214, 140, .12); --info-tint: rgba(30, 158, 255, .12);
+    --ground: url(assets/ground-low-1600x1200.png);
+    --font: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  }
+  html, body { margin: 0; background: var(--bg); }
+  .frame { position: relative; width: 1600px; height: 1200px; background: var(--bg) var(--ground) 0 0 / 1600px 1200px no-repeat;
+           overflow: hidden; color: var(--text); font-family: var(--font); font-weight: 600; font-kerning: normal; }
+  h1 { position: absolute; left: 61px; top: 46px; margin: 0; font-weight: 800; font-size: 68px; letter-spacing: -.012em; line-height: 1.1; }
+  .lede { position: absolute; left: 64px; top: 130px; margin: 0; font-size: 26px; color: var(--text-2); }
+  .key { color: var(--accent); }
+
+  /* a zone: hairline frame, light ink plate, name and sub line */
+  .zone { position: absolute; box-sizing: border-box; border: 2px solid var(--line); background: var(--zone); }
+  .zone > h2 { position: absolute; left: 18px; top: 14px; margin: 0; font-weight: 700; font-size: 28px; line-height: 1.15; white-space: nowrap; }
+  .zone > p { position: absolute; left: 18px; top: 52px; margin: 0; font-size: 19px; color: var(--text-2); white-space: nowrap; }
+
+  /* a step: one card holds its name, what it does and where it runs */
+  .card { position: absolute; box-sizing: border-box; height: 66px; padding: 0 18px; background: var(--card); border: 2px solid var(--line); }
+  .card .name { position: absolute; left: 18px; top: 7px; font-weight: 700; font-size: 28px; line-height: 1.15; white-space: nowrap; }
+  .card .what { position: absolute; left: 18px; top: 38px; font-size: 19px; line-height: 1.15; color: var(--text-2); white-space: nowrap; }
+  .card .chip { position: absolute; right: 14px; top: 12px; padding: 5px 9px 4px; background: var(--line); font-size: 14px; line-height: 1;
+                letter-spacing: .12em; text-transform: uppercase; color: var(--text); }
+  .card.mine { border-color: var(--accent); }
+  .card.mine .name { color: var(--accent); }
+  .card .tag { position: absolute; left: 14px; top: -11px; padding: 0 6px; background: var(--card); font-size: 14px; line-height: 20px;
+               letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  /* a card's state lines: the rules in the state colors, Bold 24 px (red text needs 24 px on petrol) */
+  .card .rule { position: absolute; left: 18px; font-weight: 700; font-size: 24px; line-height: 1.15; white-space: nowrap; }
+  .rule .warn { color: var(--warn); } .rule .alert { color: var(--alert); } .rule .ok { color: var(--ok); } .rule .to { color: var(--text-2); padding: 0 10px; }
+
+  /* states */
+  .card.alert { background: var(--alert-fill); border-color: var(--alert); }
+  .card.alert .what { color: var(--text); }
+  .word.warn { color: var(--warn); } .word.ok { color: var(--ok); } .word.info { color: var(--info); } .word.alert { color: var(--alert); }
+
+  /* photos: a hairline, or the frame of their state */
+  .photo { position: absolute; box-sizing: border-box; object-fit: cover; outline: 1px solid var(--line); outline-offset: -1px; }
+  .photo.alert { outline: 3px solid var(--alert); outline-offset: -3px; }
+
+  /* the alert at the nurse station: the solid red card, a crop of the skeleton, the app's time since the drop */
+  .desk { height: 102px; padding: 0; }
+  .desk img { position: absolute; left: 6px; top: 6px; width: 120px; height: 90px; object-fit: cover; }
+  .desk .name { left: 142px; top: 14px; font-size: 24px; }
+  .desk .what { left: 142px; top: 54px; font-size: 19px; }
+  .desk .t { position: absolute; right: 16px; top: 9px; font-weight: 800; font-size: 36px; line-height: 1.1;
+             font-feature-settings: "pnum" 1, "lnum" 1, "tnum" 0; }
+
+  /* the privacy view's status words, each in its state color (red words: Bold 24 px and up) */
+  .states { position: absolute; left: 1132px; top: 838px; width: 388px; }
+  .states .row { position: relative; height: 50px; border-top: 1px solid var(--line); box-sizing: border-box; }
+  .states .w { position: absolute; left: 0; top: 10px; font-weight: 700; font-size: 24px; line-height: 1.15; white-space: nowrap; }
+  .states .d { position: absolute; right: 0; top: 14px; font-size: 19px; line-height: 1.15; color: var(--text-2); white-space: nowrap; }
+
+  .rail { position: absolute; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 14px; line-height: 1;
+          letter-spacing: .14em; text-transform: uppercase; color: var(--info); }
+  .evk { position: absolute; height: 58px; opacity: .9; }
+  svg.wires { position: absolute; inset: 0; width: 1600px; height: 1200px; pointer-events: none; overflow: visible; }
+</style>
+</head>
+<body><div class="frame">
+  <h1>A fall alarm that never <span class="key">shows the room</span></h1>
+  <p class="lede">How the pipeline runs on the Dragonwing IQ-9075</p>
+
+  <!-- input: the room camera, CAUCAFall subject 6 at the moment of the pictures -->
+  <div class="zone" style="left:64px; top:212px; width:320px; height:308px"><h2>Room camera</h2><p>high in a corner</p></div>
+  <img class="photo" id="camera" src="assets/camera.jpg" alt="" style="left:80px; top:308px; width:288px; height:192px">
+
+  <!-- the board: the main path full width; the detector's branch and Publish indented beside
+       the rails that carry the frame (to the crops) and the drawn view (to the encoder) -->
+  <div class="zone" style="left:420px; top:212px; width:660px; height:924px"><h2>Dragonwing IQ-9075</h2><p>Qualcomm IMSDK, in Docker</p></div>
+  <img class="evk" src="assets/iq9075_evk_quiet.png" alt="" style="left:984px; top:222px">
+  <div class="card" id="decode"  style="left:444px; top:308px; width:612px"><div class="name">Decode</div><div class="what">v4l2h264dec, H.264 to frames</div><span class="chip">Codec</span></div>
+  <div class="card" id="resize"  style="left:492px; top:392px; width:564px"><div class="name">Resize</div><div class="what">qtimlvconverter, the frame to 640x640</div><span class="chip">GPU</span></div>
+  <div class="card" id="detect"  style="left:492px; top:476px; width:564px"><div class="name">Detect</div><div class="what">qtimltflite, RTMDet finds the people</div><span class="chip">NPU</span></div>
+  <div class="card" id="parse"   style="left:492px; top:560px; width:564px"><div class="name">Parse</div><div class="what">qtimlpostprocess, its output to boxes</div><span class="chip">CPU</span></div>
+  <div class="card" id="crop"    style="left:444px; top:644px; width:612px"><div class="name">Crop</div><div class="what">qtimlvconverter, one 256x192 crop per box</div><span class="chip">GPU</span></div>
+  <div class="card" id="pose"    style="left:444px; top:728px; width:612px"><div class="name">Pose</div><div class="what">qtimltflite, HRNet: 17 keypoints per person</div><span class="chip">NPU</span></div>
+  <div class="card mine" id="mine" style="left:444px; top:812px; width:612px; height:140px"><span class="tag">Your code</span>
+    <div class="name">fall_app.py</div><div class="what">tracks each person, runs the fall and bed-exit rules</div><span class="chip">CPU</span>
+    <div class="rule" style="top:71px"><span class="warn">Down fast: Checking</span><span class="to">then</span><span class="alert">2.5 s down: Fall</span></div>
+    <div class="rule" style="top:103px"><span class="warn">Bed empty: clock runs</span><span class="to">then</span><span class="alert">3 s: Bed exit</span></div></div>
+  <div class="card" id="publish" style="left:492px; top:970px; width:564px"><div class="name">Publish</div><div class="what">qtimsgpub, JSON events over MQTT</div><span class="chip">CPU</span></div>
+  <div class="card" id="view"    style="left:444px; top:1054px; width:612px"><div class="name">Encode view</div><div class="what">appsrc, v4l2h264enc: skeletons on black</div><span class="chip">Codec</span></div>
+  <div class="rail" style="left:475px; top:476px">frame</div>
+  <div class="rail" style="left:475px; top:986px">view</div>
+
+  <!-- outputs: the nurse station's alert as the solid red card; the privacy view framed in red
+       (its alert reached the station), with the status words it can show -->
+  <div class="zone" style="left:1116px; top:212px; width:420px; height:224px"><h2>Nurse station</h2><p>over MQTT, never an image</p></div>
+  <!-- alert: written by brand_photos.py diagram -->
+  <div class="card alert desk" id="a1" style="left:1132px; top:308px; width:388px"><img src="assets/alert.jpg" alt=""><div class="name">Fall</div><div class="what">Room 1, after the drop</div><div class="t">2.5 s</div></div>
+  <!-- /alert -->
+
+  <div class="zone" style="left:1116px; top:466px; width:420px; height:588px"><h2>Privacy view</h2><p>the only picture it draws</p></div>
+  <img class="photo alert" id="privacy" src="assets/privacy.jpg" alt="" style="left:1132px; top:562px; width:388px; height:259px">
+  <div class="states">
+    <div class="row"><div class="w word alert">Fall, Bed exit</div><div class="d">the alerts</div></div>
+    <div class="row"><div class="w word warn">Checking</div><div class="d">a possible fall</div></div>
+    <div class="row"><div class="w word warn">Bed empty</div><div class="d">the bed's clock runs</div></div>
+    <div class="row"><div class="w word ok">All clear</div><div class="d">nothing going on</div></div>
+  </div>
+
+  <svg class="wires" viewBox="0 0 1600 1200"></svg>
+</div>
+<script>
+// Arrows from the boxes of the elements they join (the template's wire()): from / to are
+// "id:side[:dx,dy]"; kind flow (azure) or alert (red); opts.via the elbow, opts.pts explicit points.
+const svg = document.querySelector("svg.wires"), NS = "http://www.w3.org/2000/svg";
+const COL = { flow: "#1E9EFF", alert: "#F0343A", key: "#EC8A46", quiet: "#6F908A" };
+const frame = document.querySelector(".frame").getBoundingClientRect();
+function pt(spec) {
+  const [id, side, off] = spec.split(":"), b = document.getElementById(id).getBoundingClientRect();
+  const [dx, dy] = off ? off.split(",").map(Number) : [0, 0];
+  const x = { l: b.left, r: b.right, t: (b.left + b.right) / 2, b: (b.left + b.right) / 2 }[side] - frame.left;
+  const y = { t: b.top, b: b.bottom, l: (b.top + b.bottom) / 2, r: (b.top + b.bottom) / 2 }[side] - frame.top;
+  return [x + dx, y + dy, side];
+}
+function wire(from, to, kind = "flow", o = {}) {
+  const w = 3, c = COL[kind], gap = 3, head = 12;
+  let pts = o.pts;
+  if (!pts) {
+    const [x1, y1, s1] = pt(from), [x2, y2, s2] = pt(to);
+    if ((s1 === "r" || s1 === "l") && (s2 === "r" || s2 === "l")) {
+      const v = o.via ?? (x1 + x2) / 2;
+      pts = y1 === y2 ? [[x1, y1], [x2, y2]] : [[x1, y1], [v, y1], [v, y2], [x2, y2]];
+    } else if ((s1 === "t" || s1 === "b") && (s2 === "t" || s2 === "b")) {
+      const v = o.via ?? (y1 + y2) / 2;
+      pts = x1 === x2 ? [[x1, y1], [x2, y2]] : [[x1, y1], [x1, v], [x2, v], [x2, y2]];
+    } else if (s1 === "r" || s1 === "l") pts = [[x1, y1], [x2, y1], [x2, y2]];
+    else pts = [[x1, y1], [x1, y2], [x2, y2]];
+  }
+  const n = pts.length, [ax, ay] = pts[n - 2], [bx, by] = pts[n - 1];
+  const len = Math.hypot(bx - ax, by - ay) || 1, ux = (bx - ax) / len, uy = (by - ay) / len;
+  const tip = [bx - ux * gap, by - uy * gap], base = [tip[0] - ux * head, tip[1] - uy * head];
+  const line = pts.slice(0, n - 1).concat([o.head === false ? [bx, by] : base]);
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", "M" + line.map((q) => q.join(" ")).join(" L"));
+  p.setAttribute("fill", "none"); p.setAttribute("stroke", c); p.setAttribute("stroke-width", w);
+  svg.appendChild(p);
+  if (o.head !== false) {
+    const h = document.createElementNS(NS, "path"), px = -uy * head * .55, py = ux * head * .55;
+    h.setAttribute("d", `M${tip[0]} ${tip[1]} L${base[0] + px} ${base[1] + py} L${base[0] - px} ${base[1] - py} Z`);
+    h.setAttribute("fill", c);
+    svg.appendChild(h);
+  }
+}
+// the camera into the decoder
+wire("camera:r", "decode:l", "flow", { via: 402 });
+// card to card, straight down at one x
+const down = (a, b, x, kind = "flow") => wire(null, null, kind, { pts: [[x, pt(a + ":b")[1]], [x, pt(b + ":t")[1]]] });
+const steps = ["decode", "resize", "detect", "parse", "crop", "pose", "mine", "publish"];
+for (let i = 0; i + 1 < steps.length; i++) down(steps[i], steps[i + 1], 774);
+// the rails: the frame from the decoder to the crops, the drawn view from fall_app.py to its encoder
+down("decode", "crop", 468);
+down("mine", "view", 468);
+// the alert goes to the nurse station in red; the view to the privacy view
+wire("publish:r", "a1:l", "alert", { via: 1092 });
+wire("view:r", "privacy:l", "flow", { via: 1104 });
+</script>
+</body></html>

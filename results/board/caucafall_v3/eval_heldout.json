@@ -1,0 +1,20 @@
+{
+ "totals": {
+  "ok": 45,
+  "ok + extra": 0,
+  "pending at clip end": 2,
+  "missed": 1,
+  "false alert": 2,
+  "alerted without zone": 0,
+  "no alert": 0,
+  "no pose file": 0
+ },
+ "summary": [
+  "fall: 2 of 25 pending at clip end",
+  "fall: 22 of 25 ok",
+  "fall: 1 of 25 missed",
+  "none: 23 of 25 ok",
+  "none: 2 of 25 false alert"
+ ],
+ "command": "scripts/eval_clips.py test-data/caucafall/labels_eval.csv results/board/caucafall_v3 --out results/board/caucafall_v3/eval_heldout"
+}

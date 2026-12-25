@@ -56,7 +56,7 @@ If the NPU, the QNN delegate or w8a8 are new to you, [the first guide of this se
 
 ## How this works
 
-![How it works, titled A fall alarm that never shows the room, in three panels of one card per step with where it runs. Left, the room camera, high in a corner. Middle, the Dragonwing IQ-9075 running Qualcomm IMSDK in Docker: Decode, v4l2h264dec, on the video codec; beside the frame's path, Resize, qtimlvconverter, on the GPU, Detect, qtimltflite with RTMDet, on the NPU, and Parse, qtimlpostprocess, on the CPU; Crop, qtimlvconverter, one 256x192 crop per box, on the GPU; Pose, qtimltflite with HRNet, on the NPU; fall_app.py, your code, on the CPU, with its rules in amber and red: down fast, Checking, then 2.5 s down, Fall; bed empty, the clock runs, then 3 s, Bed exit; Publish, qtimsgpub, JSON events over MQTT, on the CPU; and Encode view, appsrc and v4l2h264enc, on the video codec. A red arrow leads from Publish to the nurse station, never an image, where a solid red card reads Fall, Room 1, 2.5 s after the drop, beside the fallen skeleton. A blue arrow leads from Encode view to the privacy view, a red skeleton on black under a red Fall chip, framed in red, with the status words it can show: Fall and Bed exit in red, the alerts; Checking and Bed empty in amber; All clear in green](images/how-it-works.png)
+![How it works, titled A fall alarm that never shows the room, in three panels of one card per step with where it runs. Left, the room camera, high in a corner. Middle, the Dragonwing IQ-9075 running Qualcomm IMSDK in Docker: Decode, v4l2h264dec, on the video codec; beside the frame's path, Resize, qtimlvconverter, on the GPU, Detect, qtimltflite with RTMDet, on the NPU, and Parse, qtimlpostprocess, on the CPU; Crop, qtimlvconverter, each box to 256x192, on the GPU; Pose, qtimltflite with HRNet, on the NPU; fall_app.py, your code, on the CPU, with its rules in amber and red: down fast, Checking, then 2.5 s down, Fall; bed empty, the clock runs, then 3 s, Bed exit; Publish, qtimsgpub, JSON events over MQTT, on the CPU; and Encode view, appsrc and v4l2h264enc, on the video codec. A red arrow leads from Publish to the nurse station, never an image, where a solid red card reads Fall, Room 1, 2.5 s after the drop, beside the fallen skeleton. A blue arrow leads from Encode view to the privacy view, a red skeleton on black under a red Fall chip, framed in red, with the status words it can show: Fall and Bed exit in red, the alerts; Checking and Bed empty in amber; All clear in green](images/how-it-works.png)
 
 On a phone: [the same diagram for a narrow screen](images/how-it-works-phone.png).
 
@@ -73,7 +73,7 @@ In GStreamer, a pipeline is a chain of elements that pass buffers along, and a `
 | `qtimltflite` | Runs RTMDet through the QNN delegate | NPU |
 | `qtimlpostprocess module=yolov8` | Turns RTMDet's three output tensors into boxes with labels | CPU |
 | `qtimetamux` | Attaches the boxes to their frame | CPU |
-| `qtimlvconverter mode=roi-batch-cumulative` | Cuts one crop per box and scales it to HRNet's 256x192 input | GPU |
+| `qtimlvconverter mode=roi-batch-cumulative` | Crops each box and scales it to HRNet's 256x192 input | GPU |
 | `qtimltflite` | Runs HRNet on each crop | NPU |
 | `qtimlpostprocess module=hrnet` | Turns HRNet's heatmaps into 17 keypoints | CPU |
 | `appsink` (twice) | Hands the boxes and the poses to Python | CPU |
@@ -389,7 +389,7 @@ dragonwing-fall-detection/
 │   ├── explainers.py        this guide's pictures, from the board's keypoints
 │   ├── pose_ref.py          the same two models on a computer's CPU
 │   ├── eval_clips.py        scores runs against labeled clips
-│   ├── run_rules.py         replays one recorded run
+│   ├── run_rules.py         replays a recorded run
 │   ├── bench.py             per-model latency
 │   ├── start_container.sh   starts the IMSDK container for this project
 │   ├── get_models.sh        downloads RTMDet

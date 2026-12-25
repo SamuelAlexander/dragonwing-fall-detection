@@ -542,7 +542,7 @@ def film_sees():
         im = place(cam(k, gray=True), k, AW, AH)
         paste(c, im, (AW - im.shape[1]) // 2, (AH - im.shape[0]) // 2)
         cap_ = ("RTMDet looks at the whole frame and scores every box that might be a person"
-                if t < 2.5 else "Boxes scoring 0.25 or more go on to the pose model; the gray ones are dropped")
+                if t < 2.5 else "Boxes scoring 0.25 or more go to the pose model; gray boxes don't")
         return to_rgb(c), cap_
     film.add(s1, 5.0, "1  Find the person")
 
@@ -600,10 +600,10 @@ def film_sees():
                 name = JOINT[NAMES[j - 1]]
             paste(c, im, x, y)
             tx.put(c, name, (x + tw // 2, y + th + 4), lsize, T.TEXT_2, "SemiBold", "ma")
-        cap_ = ("HRNet answers with 17 heat maps, one per joint, each 48 x 64" if t < 3.5 else
+        cap_ = ("HRNet answers with a 48 x 64 heat map for each of 17 joints" if t < 3.5 else
                 "Bright where the model thinks the joint is")
         return to_rgb(c), cap_
-    film.add(s3, 6.5, "3  One heat map per joint")
+    film.add(s3, 6.5, "3  A heat map for each joint")
 
     def s4(t):
         top = rows[K][3]
@@ -641,7 +641,7 @@ def film_sees():
             chip(c, lab, 0, x, y - 56, 24, tx)
             x += im.shape[1] + gap
         tt = k / fps
-        cap_ = ("Standing: one sharp peak per joint" if tt < 4.0 else
+        cap_ = ("Standing: a sharp peak per joint" if tt < 4.0 else
                 "On the floor: the same crop and 17 maps follow the body down" if tt < 7.5 else
                 "Same w8a8 models as the board, run on a computer to look inside")
         return to_rgb(c), cap_
@@ -896,7 +896,7 @@ def film_alert():
                 y += 30
             y += 20
         cap_ = ("Every frame: who is where, as a track number, a score and a box. No image" if tt < fall_t
-                else f"The fall: one message on the events topic, {fall_t:.2f} s into the clip"
+                else f"The fall: a message on the events topic, {fall_t:.2f} s into the clip"
                 if tt < fall_t + 2.5 else
                 "A nurse-call system subscribes to the topic; nothing else leaves the board")
         return np.asarray(c), cap_
@@ -1159,7 +1159,7 @@ def film_stock():
                 paste(c, fr, x0 + cc * (tw + 16) + (tw - fw) // 2, y0 + r * (th + 16) + (th - fh) // 2)
             if group[0] == "4052924":
                 cap_ = ("Free Pexels clips, each bed outlined once" if t < L - 2.0 else
-                        "Two misses: one clip ends 2 s after she leaves; his feet stay below the frame")
+                        "Two misses: top, clip ends too soon; bottom, feet out of frame")
             else:
                 cap_ = ("Yoga, bending for a mat, push-ups, a mat workout" if t < L - 2.0 else
                         "None of the four raised an alert")

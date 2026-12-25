@@ -232,7 +232,7 @@ class Scenes:
         d = ImageDraw.Draw(img)
         u = W / 1440 if W >= 1080 else min(W / 1000, H / 900)
         pad, x1, x2 = 44 * u, 60 * u, W - 60 * u
-        rows = [("RTMDet, one frame, inference only", [("NPU", N["rtmdet_npu_ms"], T.ACCENT, T.ACCENT),
+        rows = [("RTMDet per frame, inference only", [("NPU", N["rtmdet_npu_ms"], T.ACCENT, T.ACCENT),
                                                      (f"CPU, {N['cpu_threads']} threads", N["rtmdet_cpu_ms"],
                                                       T.HAZE, T.TEXT)],
                  "ms", N["rtmdet_cpu_ms"], 0.3),

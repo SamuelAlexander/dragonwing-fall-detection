@@ -14,7 +14,7 @@
 set -euo pipefail
 
 NAME=qimsdk-fall   # own name: other projects on this board run qimsdk21
-IMAGE=artifacts.codelinaro.org/iot-solutions-microservices/qimsdk-python:latest
+IMAGE=artifacts.codelinaro.org/iot-solutions-microservices/qimsdk-python:2.1.0
 PROJECT=${1:-$(cd "$(dirname "$0")/.." && pwd)}   # default: the repository this script is in
 SAMPLES=$HOME/Downloads/qimsdk_samples
 

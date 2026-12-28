@@ -153,7 +153,7 @@ This is the same setup as [the unattended-luggage guide](https://github.com/Samu
    sudo apt update && sudo apt install docker.io qcom-fastrpc1 mosquitto mosquitto-clients git curl unzip ffmpeg
    ```
 
-2. Add Qualcomm's device and environment files for the IQ-9075 ([Qualcomm's Docker page](https://imsdkdocs.qualcomm.com/advanced/docker)). If curl gives up with error 22, the server is limiting downloads: wait a few minutes and run it again.
+2. Add Qualcomm's device and environment files for the IQ-9075 ([Qualcomm's Docker page for image 2.1.0](https://imsdkdocs.qualcomm.com/archives/2.0.0/advanced/docker)). If curl gives up with error 22, the server is limiting downloads: wait a few minutes and run it again.
 
    ```bash
    sudo mkdir -p /etc/cdi /etc/docker/env

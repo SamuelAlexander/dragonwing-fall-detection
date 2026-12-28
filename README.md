@@ -150,7 +150,7 @@ This is the same setup as [the unattended-luggage guide](https://github.com/Samu
 1. Install Docker and the tools the steps use, and the MQTT broker for Step 4. Install the broker now: the container picks up its library when it starts.
 
    ```bash
-   sudo apt install docker.io mosquitto mosquitto-clients git curl unzip ffmpeg
+   sudo apt update && sudo apt install docker.io qcom-fastrpc1 mosquitto mosquitto-clients git curl unzip ffmpeg
    ```
 
 2. Add Qualcomm's device and environment files for the IQ-9075 ([Qualcomm's Docker page](https://imsdkdocs.qualcomm.com/advanced/docker)). If curl gives up with error 22, the server is limiting downloads: wait a few minutes and run it again.

@@ -12,7 +12,7 @@ Pose on the NPU raises fall and bed-exit alerts over MQTT: 22 of 25 unseen falls
 
 > This is a demo for learning, not a medical device. It looks at body pose only and measures no vital signs. It has been tested on public datasets of people simulating falls and on stock clips, never on patients. Do not rely on it to keep anyone safe.
 
-The big downloads are the 4 GB IMSDK container on the board and the 8.3 GB test dataset on your computer. To try the rules first, without a board or either download, go to [Step 6](#step-6-optional-test-the-rules-on-your-computer): it re-scores 50 recorded clips on any computer in a few seconds.
+The big downloads are the 1 GB IMSDK container on the board (4 GB once unpacked) and the 8.3 GB test dataset on your computer. To try the rules first, without a board or either download, go to [Step 6](#step-6-optional-test-the-rules-on-your-computer): it re-scores 50 recorded clips on any computer in a few seconds.
 
 ![A simulated fall in a room filmed from a high corner, in four numbered panels: 1, a blue box around the person with the detector's score; 2, the 17 keypoints of the pose model; 3, the hips' drop and the torso's tilt drawn on the person with two meters against their alert lines; 4, the privacy view, a skeleton on black with its left and right sides in two calm colors that turns amber, Checking, with a down timer, then red with a solid red Fall chip](images/hero.gif)
 
@@ -42,7 +42,7 @@ The clip at the top is subject 6 of the CAUCAFall dataset (credits at the end), 
 {"event": "fall", "track": 2, "t": 6.65, "trigger": "drop", "since_drop_s": 2.5}
 ```
 
-On the board, the app draws only panel 4, and writes the camera image only when you ask for a debug video. I made the whole clip on my computer from the board's keypoints with `scripts/explainers.py`, which runs the same rules again; `results/explainers/README.md` has the commands for these pictures. This guide runs the app on recorded video; Going further says how to connect a live camera.
+On the board, the app draws only panel 4, without the down timer, and writes the camera image only when you ask for a debug video. I made the whole clip on my computer from the board's keypoints with `scripts/explainers.py`, which runs the same rules again; `results/explainers/README.md` has the commands for these pictures. This guide runs the app on recorded video; Going further says how to connect a live camera.
 
 ## Why this stack
 
@@ -130,9 +130,9 @@ The fall rules and the 2.5-second hold were tuned on the first five subjects of 
 
 ### The privacy view
 
-Python draws each frame of the view itself, on black, and the board encodes it to an MP4 file (`--view`): the skeletons, the bed zone, a status label and the time. Skeletons are drawn in two calm colors, the person's left side and right side; amber means the app is checking a possible fall or the bed has just emptied, red means an alert, and the status reads All clear in green when nothing is going on. The camera image is never drawn into it, and the MQTT messages carry no images either. The view is drawn at most 540 lines tall and encoded on the board's video codec. On a 1080p video the pipeline ran at 50.4 FPS with the view on and 50.8 FPS without it, so drawing the view costs about 0.4 FPS, no more than the difference between two days' runs. That video has no bed zone, and the zone hid a trap: shading it again for every frame made drawing each frame take 26 ms, and held Step 5's clip to 29 FPS. The app now shades it once per color and reuses the result, and the same clip runs at about 53 FPS with the view or without it (with the CPU governor pinned; Step 5 below shows a run at the board's default). Showing it live on a screen or streaming it to a nurse station is the obvious next step; I have not built or tested that.
+Python draws each frame of the view itself, on black, and the board encodes it to an MP4 file (`--view`): the skeletons, the bed zone, a status label and the time. Skeletons are drawn in two calm colors, the person's left side and right side; amber means the app is checking a possible fall, someone is at the edge of the bed, or the bed has just emptied, red means an alert, and the status reads All clear in green when nothing is going on. The camera image is never drawn into it, and the MQTT messages carry no images either. The view is drawn at most 540 lines tall and encoded on the board's video codec. On a 1080p video the pipeline ran at 50.4 FPS with the view on and 50.8 FPS without it, so drawing the view costs about 0.4 FPS, no more than the difference between two days' runs. That video has no bed zone, and the zone hid a trap: shading it again for every frame made drawing each frame take 26 ms, and held Step 5's clip to 29 FPS. The app now shades it once per color and reuses the result, and the same clip runs at about 53 FPS with the view or without it (with the CPU governor pinned; Step 5 below shows a run at the board's default). Showing it live on a screen or streaming it to a nurse station is the obvious next step; I have not built or tested that.
 
-`scripts/render_view.py` draws the same view from a recorded run on any computer (with NumPy, `opencv-python-headless` and Pillow), and with `--mode how` over the camera image.
+`scripts/render_view.py` draws the same view from a recorded run on any computer (with NumPy, `opencv-python-headless`, Pillow and ffmpeg), and with `--mode how` over the camera image.
 
 **Gotcha:** `--output` writes the camera image to an MP4, through `qtivoverlay` (which drew no boxes on it in my runs). It is for checking the pipeline, it records the room, and it is off by default. Without it the camera image still goes through the encoder, whose output is dropped: a bare `fakesink` at the end of that path made the decoder hand out ordinary memory instead of hardware buffers, and `qtimlvconverter` then failed on every frame with "does not have FD memory".
 
@@ -161,7 +161,7 @@ This is the same setup as [the unattended-luggage guide](https://github.com/Samu
    sudo curl -fL --retry 5 --retry-delay 10 -o /etc/docker/env/qimsdk.env "https://git.codelinaro.org/clo/le/sdk-tools/-/raw/fcc71f5f12791f77d8174cb5772eab6c785578d7/qimsdk-debian/env/qcs9075_ubuntu_desktop_qimsdk.env?inline=false"
    ```
 
-3. Pull the image (about 4 GB) and Qualcomm's sample models, labels and video, which land in `~/Downloads/qimsdk_samples`:
+3. Pull the image (a 1 GB download, about 4 GB on disk) and Qualcomm's sample models, labels and video, which land in `~/Downloads/qimsdk_samples`:
 
    ```bash
    sudo docker pull artifacts.codelinaro.org/iot-solutions-microservices/qimsdk-python:2.1.0
@@ -271,6 +271,7 @@ The bed zone is a polygon in fractions of the frame's width and height, measured
 
 ```bash
 cd ~/fall-detection
+mkdir -p media
 curl -fL -o media/4052924.mp4 https://www.pexels.com/download/video/4052924/
 ./scripts/to_h264.sh media/stock media/4052924.mp4
 sudo docker exec qimsdk-fall python3 /home/qimsdk/fall/scripts/fall_app.py \
@@ -293,18 +294,20 @@ For your own room, grab one frame of the camera's view with `ffmpeg -i my_room.m
 
 ## Step 6 (optional): test the rules on your computer
 
-Every board run in this guide saved its keypoints as CSV in `results/`, so the rules can be changed and re-scored without the board. On any computer with Python 3 and NumPy:
+Every board run in this guide saved its keypoints as CSV in `results/`, so the rules can be changed and re-scored without the board. On any computer with Python 3:
 
 ```bash
 git clone https://github.com/SamuelAlexander/dragonwing-fall-detection.git
 cd dragonwing-fall-detection
+python3 -m venv .venv && source .venv/bin/activate   # on Ubuntu, first: sudo apt install python3-venv
+pip install numpy
 python3 scripts/eval_clips.py test-data/caucafall/labels_eval.csv results/board/caucafall_v3
 ```
 
 That re-scores the 50 held-out CAUCAFall clips in a few seconds, prints one line per clip and ends with the totals behind the results below: `{"ok": 45, "ok + extra": 0, "pending at clip end": 2, "missed": 1, "false alert": 2, "alerted without zone": 0, "no alert": 0, "no pose file": 0}`. With `labels_dev.csv` the same command scores the first five people, and `results/second-set/README.md` has the commands for GMDCSA-24 and the stock clips. `scripts/run_rules.py` replays one CSV and prints its events. To make keypoints from your own footage on a computer, `scripts/pose_ref.py` runs RTMDet and AI Hub's export of HRNet on the CPU and writes the same CSV. It needs the models from Step 2 (`get_models.sh` needs bash, curl and unzip):
 
 ```bash
-pip install numpy opencv-python-headless ai-edge-litert
+pip install opencv-python-headless ai-edge-litert
 ./scripts/get_models.sh
 python3 scripts/pose_ref.py my_room.mp4 my_room.csv
 ```
